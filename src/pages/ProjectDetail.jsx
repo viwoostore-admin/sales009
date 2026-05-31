@@ -16,8 +16,11 @@ const fadeIn = {
 };
 
 const CATEGORY_LABELS = {
+  sales: { en: "B2B Sales & Export", ko: "B2B 세일즈 & 수출" },
+  "market-entry": { en: "Market Entry", ko: "신규 시장 진입 전략" },
+  marketing: { en: "Global Marketing", ko: "글로벌 마케팅" },
+  content: { en: "Localization", ko: "미디어 및 현지화" },
   bizdev: { en: "Business Development", ko: "비즈니스 개발" },
-  marketing: { en: "Marketing", ko: "마케팅" },
   video: { en: "Media Content", ko: "미디어 콘텐츠" },
   web: { en: "Web", ko: "웹" },
 };
@@ -36,8 +39,8 @@ export default function ProjectDetail() {
       if (local) return local;
 
       try {
-        const list = await base44.entities.Project.filter({ id });
-        return list[0] || null;
+        const item = await base44.entities.Project.get(id);
+        return item || null;
       } catch (e) {
         console.warn("Base44 fetch failed for project detail:", e);
         return null;
