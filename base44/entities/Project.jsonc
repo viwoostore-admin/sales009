@@ -1,0 +1,89 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title_en": {
+      "type": "string",
+      "description": "Project title in English"
+    },
+    "title_ko": {
+      "type": "string",
+      "description": "Project title in Korean"
+    },
+    "description_en": {
+      "type": "string",
+      "description": "Short description in English"
+    },
+    "description_ko": {
+      "type": "string",
+      "description": "Short description in Korean"
+    },
+    "long_description_en": {
+      "type": "string",
+      "description": "Long-form case study text in English (supports line breaks)"
+    },
+    "long_description_ko": {
+      "type": "string",
+      "description": "Long-form case study text in Korean (supports line breaks)"
+    },
+    "client": {
+      "type": "string",
+      "description": "Client or company name"
+    },
+    "role": {
+      "type": "string",
+      "description": "Your role on the project"
+    },
+    "year": {
+      "type": "string",
+      "description": "Year the project was delivered"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Skill/tool tags (e.g. Figma, GA4, Premiere)"
+    },
+    "gallery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional image URLs for the project detail gallery"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "bizdev",
+        "marketing",
+        "video",
+        "web"
+      ],
+      "description": "Project category"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "URL of the cover image"
+    },
+    "external_url": {
+      "type": "string",
+      "description": "Optional external link (case study, video, live site)"
+    },
+    "order": {
+      "type": "number",
+      "default": 0,
+      "description": "Display order within the category (lower = first)"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show on Home page Recent Projects section"
+    }
+  },
+  "required": [
+    "title_en",
+    "category",
+    "cover_image"
+  ]
+}
