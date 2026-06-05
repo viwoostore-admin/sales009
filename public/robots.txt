@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://nursultan.info/sitemap.xml
+Disallow: /

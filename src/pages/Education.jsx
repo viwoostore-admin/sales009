@@ -29,7 +29,7 @@ const degrees = [
     ],
   },
   {
-    period: "2017 — 2018",
+    period: "Aug 2017 — July 2018",
     degree: {
       en: "Foundation Year in Business Administration (Pre-BA)",
       ko: "경영학 예비 과정 (Pre-BA)",
@@ -46,7 +46,7 @@ const degrees = [
     enables: [
       { en: "Business fundamentals", ko: "경영 기초" },
       { en: "Multicultural collaboration", ko: "다문화 협업" },
-      { en: "English business communication", ko: "영어 비즈니스 커뮤니케이션" },
+      { en: "International Trade", ko: "국제 무역" },
     ],
   },
 ];
@@ -105,7 +105,7 @@ export default function Education() {
             <h1 className="font-['Space_Grotesk'] text-4xl md:text-6xl lg:text-7xl leading-tight mb-6 max-w-4xl">
               {t({
                 en: "International Business & Trade",
-                ko: "국제 비즈니스 및 무역" ,
+                ko: "국제 비즈니스 및 무역",
               })}
             </h1>
             <p className="font-light text-lg md:text-xl text-[#444] max-w-3xl">
@@ -150,53 +150,53 @@ export default function Education() {
                 className="overflow-hidden bg-white rounded-2xl border border-[#2c2c2c]/10 hover:border-[#2c2c2c]/30 transition-colors will-change-transform"
               >
                 <div className="p-6 md:p-8">
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#777] mb-3">
-                      <span className="flex items-center gap-2">
-                        <Calendar size={14} />
-                        {d.period}
-                      </span>
-                      <span className="flex items-center gap-2">
-                        <MapPin size={14} />
-                        {t(d.location)}
-                      </span>
-                      {d.gpa && (
-                        <span className="text-[#2c2c2c] font-medium">{d.gpa}</span>
-                      )}
-                    </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#777] mb-3">
+                    <span className="flex items-center gap-2">
+                      <Calendar size={14} />
+                      {d.period}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <MapPin size={14} />
+                      {t(d.location)}
+                    </span>
+                    {d.gpa && (
+                      <span className="text-[#2c2c2c] font-medium">{d.gpa}</span>
+                    )}
+                  </div>
 
-                    <div className="flex items-center gap-4 mb-3">
-                      {d.logo && (
-                        <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-white border border-[#2c2c2c]/10 flex items-center justify-center p-2 shrink-0">
-                          <img
-                            src={d.logo}
-                            alt={`${t(d.school)} logo`}
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-                      )}
-                      <h3 className="font-['Space_Grotesk'] text-2xl md:text-4xl font-semibold text-[#2c2c2c] leading-tight">
-                        {t(d.school)}
-                      </h3>
-                    </div>
-                    <p className="text-[#444] text-base md:text-lg mb-4">{t(d.degree)}</p>
-                    <p className="text-[#666] leading-relaxed mb-5">{t(d.description)}</p>
-
-                    <div className="pt-4 border-t border-[#2c2c2c]/10">
-                      <p className="text-xs uppercase tracking-wider text-[#777] mb-3">
-                        {t({ en: "Project expertise this enables", ko: "이를 통해 가능해진 프로젝트 역량" })}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {d.enables.map((h, j) => (
-                          <span
-                            key={j}
-                            className="text-xs px-3 py-1.5 bg-[#2c2c2c] text-[#f8f7f4] rounded-full"
-                          >
-                            {t(h)}
-                          </span>
-                        ))}
+                  <div className="flex items-center gap-4 mb-3">
+                    {d.logo && (
+                      <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-white border border-[#2c2c2c]/10 flex items-center justify-center p-2 shrink-0">
+                        <img
+                          src={d.logo}
+                          alt={`${t(d.school)} logo`}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
+                    )}
+                    <h3 className="font-['Space_Grotesk'] text-2xl md:text-4xl font-semibold text-[#2c2c2c] leading-tight">
+                      {t(d.school)}
+                    </h3>
+                  </div>
+                  <p className="text-[#444] text-base md:text-lg mb-4">{t(d.degree)}</p>
+                  <p className="text-[#666] leading-relaxed mb-5">{t(d.description)}</p>
+
+                  <div className="pt-4 border-t border-[#2c2c2c]/10">
+                    <p className="text-xs uppercase tracking-wider text-[#777] mb-3">
+                      {t({ en: "Project expertise this enables", ko: "이를 통해 가능해진 프로젝트 역량" })}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {d.enables.map((h, j) => (
+                        <span
+                          key={j}
+                          className="text-xs px-3 py-1.5 bg-[#2c2c2c] text-[#f8f7f4] rounded-full"
+                        >
+                          {t(h)}
+                        </span>
+                      ))}
                     </div>
                   </div>
+                </div>
               </motion.div>
             ))}
           </motion.div>

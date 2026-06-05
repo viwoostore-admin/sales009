@@ -87,6 +87,8 @@ export default function ProjectGallery({ images, title }) {
               src={url}
               alt={`${title} — ${i + 1}`}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute top-4 left-4 font-['Space_Grotesk'] text-xs uppercase tracking-[0.2em] text-white mix-blend-difference">
               {String(i + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}

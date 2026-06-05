@@ -53,8 +53,8 @@ export default function CareerVision() {
             <motion.div variants={fadeIn} className="lg:col-span-9">
               <p className="font-light text-lg md:text-xl leading-relaxed text-[#444] max-w-4xl">
                 {t({
-                  en: "My career goal is to become a senior international trade specialist managing multi-regional export operations across CIS, Southeast Asia, and Europe. With a foundation built on opening 10 international markets from scratch, managing cross-border distributor networks, and operating within Korea's manufacturing and trading sector, I am committed to building a long-term career in Korea's global business landscape. I bring a rare combination of multilingual capabilities — English, Russian, Turkish, Kyrgyz, and Korean — that directly supports trade corridors underserved by most candidates. My vision is to grow into a role where I can lead international market strategy, develop high-value global partnerships, and contribute to expanding Korean companies' presence in emerging and established markets alike.",
-                  ko: "저의 커리어 목표는 CIS, 동남아시아, 유럽을 아우르는 다지역 수출 업무를 총괄하는 글로벌 무역 전문가로 성장하는 것입니다. 10개의 해외 시장을 직접 개척하고, 국가별 유통망을 구축하며, 한국 제조·무역 분야에서 실무 경험을 쌓아온 저는 한국에서 장기적인 커리어를 이어가고자 합니다. 영어, 러시아어, 터키어, 키르기스어, 한국어를 구사하는 다국어 역량은 일반적인 지원자들이 접근하기 어려운 교역 루트에서 직접적인 강점이 됩니다. 글로벌 시장 전략을 주도하고, 고부가가치 파트너십을 구축하며, 한국 기업의 해외 시장 확대에 실질적으로 기여하는 전문가로 성장하는 것이 저의 비전입니다.",
+                  en: "My long-term goal is to become a senior international trade leader driving multi-regional business growth across CIS, Southeast Asia, Europe, and other emerging markets. Having opened 10 international markets from the ground up and built distributor networks across diverse regions, I want to continue expanding Korean companies' global footprint through strategic partnerships, market development, and sustainable export growth. What sets me apart is my ability to bridge cultures, languages, and business environments. With professional proficiency in English, Russian, Turkish, Kyrgyz, and Korean, I can communicate directly with partners across key trade corridors where strong local relationships often determine success. As I grow in my career, I aim to take on greater responsibility in international business strategy, lead regional expansion initiatives, and become a trusted partner in helping Korean manufacturers and trading companies compete successfully on the global stage.",
+                  ko: "저의 목표는 특정 지역에 국한되지 않고 전 세계 시장에서 사업 성장을 이끌 수 있는 글로벌 무역 및 해외사업 전문가로 성장하는 것입니다. 지금까지 10개 해외 시장을 신규 개척하고 다양한 국가의 파트너 및 유통망을 구축하며 수출 사업을 확대해 온 경험을 바탕으로, 앞으로는 한국 기업의 글로벌 시장 확대와 지속적인 성장을 주도하는 역할을 수행하고자 합니다. 특히 영어, 러시아어, 터키어, 키르기스어, 한국어를 활용할 수 있는 언어 역량과 다양한 문화권에서 쌓아온 실무 경험을 바탕으로 국가와 시장을 연결하고 새로운 비즈니스 기회를 창출하는 데 강점을 가지고 있습니다. 이를 통해 기존 시장뿐만 아니라 신흥 시장에서도 경쟁력 있는 글로벌 파트너십을 구축하며 사업 성과를 만들어 나가고 싶습니다. 장기적으로는 해외 시장 전략 수립, 글로벌 파트너십 개발, 신규 시장 진출 및 수출 사업 확대를 총괄하는 전문가로 성장하여 한국 기업의 글로벌 경쟁력 강화와 세계 시장에서의 지속적인 성장에 기여하는 것이 저의 비전입니다.",
                 })}
               </p>
             </motion.div>
@@ -78,7 +78,7 @@ export default function CareerVision() {
               </p>
               <h2 className="font-['Space_Grotesk'] text-3xl md:text-4xl leading-tight">
                 {t({
-                  en: "Interested in working together?",
+                  en: "Let's work together",
                   ko: "함께 일해 보시겠습니까?",
                 })}
               </h2>

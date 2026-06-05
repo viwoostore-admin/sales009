@@ -24,6 +24,8 @@ export default function ProjectCard({ project, showPlay, activeFilter }) {
             src={project.cover_image}
             alt={title}
             className="w-full h-full object-cover will-change-transform"
+            loading="lazy"
+            decoding="async"
             variants={{
               hover: { scale: 1.06, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
             }}
@@ -60,23 +62,23 @@ export default function ProjectCard({ project, showPlay, activeFilter }) {
           </motion.div>
         </div>
 
-        <div className="pt-4 flex items-start justify-between gap-3 overflow-visible">
+        <div className="pt-3 flex items-start justify-between gap-2 overflow-visible">
           <div className="overflow-hidden">
             <motion.h3
-              className="font-medium text-lg will-change-transform"
+              className="font-medium text-sm sm:text-lg will-change-transform"
               variants={{ hover: { x: 4 } }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               {title}
             </motion.h3>
-            {desc && <p className="text-[#555] font-light text-sm mt-1">{desc}</p>}
+            {desc && <p className="text-[#555] font-light text-xs sm:text-sm mt-1 line-clamp-2">{desc}</p>}
           </div>
           <motion.span
-            className="mt-1 text-[#2c2c2c] inline-flex shrink-0 will-change-transform overflow-visible p-1"
+            className="mt-0.5 text-[#2c2c2c] inline-flex shrink-0 will-change-transform overflow-visible p-1"
             variants={{ hover: { x: 4, y: 4 } }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ArrowDownRight size={20} />
+            <ArrowDownRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </motion.span>
         </div>
       </Link>

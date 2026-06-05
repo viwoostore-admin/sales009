@@ -78,7 +78,7 @@ export default function LanguagesSection() {
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5"
+          className="grid grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
@@ -88,20 +88,30 @@ export default function LanguagesSection() {
             <motion.div
               key={i}
               variants={fadeIn}
-              className="bg-white/70 backdrop-blur-sm border border-[#2c2c2c]/10 rounded-lg p-6 hover:shadow-lg hover:border-[#2c2c2c]/30 transition-all"
+              className={`bg-white/70 backdrop-blur-sm border border-[#2c2c2c]/10 rounded-lg p-6 hover:shadow-lg hover:border-[#2c2c2c]/30 transition-all flex flex-col justify-between ${
+                lang.name.en === "Korean" ? "col-span-2 lg:col-span-1 order-first lg:order-none" : "col-span-1"
+              }`}
             >
-              <div className="w-14 h-10 mb-4 overflow-hidden rounded-sm shadow-sm border border-[#2c2c2c]/10">
-                <img
-                  src={lang.flag}
-                  alt={`${t(lang.name)} flag`}
-                  className="w-full h-full object-cover"
-                />
+              <div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-14 h-10 shrink-0 overflow-hidden rounded-sm shadow-sm border border-[#2c2c2c]/10">
+                    <img
+                      src={lang.flag}
+                      alt={`${t(lang.name)} flag`}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-['Space_Grotesk'] text-xl mb-0.5 text-[#2c2c2c]">
+                      {t(lang.name)}
+                    </h3>
+                    <p className="text-sm font-medium text-[#2c2c2c]">{t(lang.level)}</p>
+                  </div>
+                </div>
+                <p className="text-xs text-[#777] mb-5">{t(lang.note)}</p>
               </div>
-              <h3 className="font-['Space_Grotesk'] text-xl mb-1 text-[#2c2c2c]">
-                {t(lang.name)}
-              </h3>
-              <p className="text-sm font-medium text-[#2c2c2c] mb-1">{t(lang.level)}</p>
-              <p className="text-xs text-[#777] mb-5">{t(lang.note)}</p>
               <div className="h-[3px] w-full bg-[#2c2c2c]/10 overflow-hidden rounded-full">
                 <motion.div
                   className="h-full bg-[#2c2c2c] rounded-full"

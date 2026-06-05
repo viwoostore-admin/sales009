@@ -1,4 +1,5 @@
 import './App.css'
+import React, { Suspense, lazy } from 'react'
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -11,21 +12,32 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import PortfolioLayout from '@/components/portfolio/Layout';
+import SmoothScroll from '@/components/motion/SmoothScroll';
 
-import Home from './pages/Home';
-import Portfolio from './pages/Portfolio';
-import ProjectDetail from './pages/ProjectDetail';
-import Skills from './pages/Skills';
-import About from './pages/About';
-import Education from './pages/Education';
-import Experience from './pages/Experience';
-import ExperienceDetail from './pages/ExperienceDetail';
-import Contact from './pages/Contact';
-import CareerVision from './pages/CareerVision';
+// Route-level lazy imports for code splitting
+const Home = lazy(() => import('./pages/Home'));
+const Portfolio = lazy(() => import('./pages/Portfolio'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const Skills = lazy(() => import('./pages/Skills'));
+const About = lazy(() => import('./pages/About'));
+const Education = lazy(() => import('./pages/Education'));
+const Experience = lazy(() => import('./pages/Experience'));
+const ExperienceDetail = lazy(() => import('./pages/ExperienceDetail'));
+const Contact = lazy(() => import('./pages/Contact'));
+const CareerVision = lazy(() => import('./pages/CareerVision'));
+
+// Shared loading spinner shown while a lazy page chunk loads
+const LoadingFallback = () => (
+  <div className="flex h-[80vh] w-full items-center justify-center">
+    <div className="w-8 h-8 border-4 border-[#2c2c2c]/20 border-t-[#2c2c2c] rounded-full animate-spin" />
+  </div>
+);
 
 const withLayout = (Page) => (
   <PortfolioLayout>
-    <Page />
+    <Suspense fallback={<LoadingFallback />}>
+      <Page />
+    </Suspense>
   </PortfolioLayout>
 );
 
@@ -65,9 +77,6 @@ const AuthenticatedApp = () => {
     </Routes>
   );
 };
-
-
-import SmoothScroll from '@/components/motion/SmoothScroll';
 
 function App() {
   return (

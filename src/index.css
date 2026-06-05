@@ -435,3 +435,22 @@ h1.font-light, h2.font-light, h3.font-light,
 .font-\[\'Space_Grotesk\'\].font-light {
   line-height: 1.08;
 }
+
+/* === Marquee animation for ResultsStrip === */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+/* Pause on hover for better UX */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

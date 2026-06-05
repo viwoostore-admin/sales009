@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -16,7 +17,7 @@ const CATEGORY_DEFS = [
   {
     value: "sales",
     label: { en: "B2B Sales & Export", ko: "B2B 세일즈 & 수출" },
-    heading: { en: "Global Sales Expansion", ko: "글로벌 영업 확장" },
+    heading: { en: "Global Sales & Export", ko: "B2B Sales & 수출" },
   },
   {
     value: "market-entry",
@@ -40,12 +41,16 @@ export default function Portfolio() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "all";
   const [active, setActive] = useState(initialCategory);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const { data: projects = [], isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
       try {
-        const dbProjects = await base44.entities.Project.list("order");
+        const dbProjects = await Promise.race([
+          base44.entities.Project.list("order"),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1200))
+        ]);
         const merged = [...projectsData];
         if (dbProjects && Array.isArray(dbProjects)) {
           dbProjects.forEach((p) => {
@@ -61,6 +66,10 @@ export default function Portfolio() {
       }
     },
     initialData: projectsData,
+    staleTime: 1000 * 60 * 30, // 30 mins
+    gcTime: 1000 * 60 * 60,    // 1 hr
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 
 
@@ -77,13 +86,49 @@ export default function Portfolio() {
 
   const CATEGORY_ORDER = ["sales", "market-entry", "marketing", "content"];
   const visible = useMemo(() => {
-    const list = active === "all" ? projects : projects.filter((p) => p.category === active);
+    let list = active === "all" ? projects : projects.filter((p) => p.category === active);
+
+    if (searchQuery.trim() !== "") {
+      const q = searchQuery.toLowerCase();
+      list = list.filter((p) => {
+        // Basic fields
+        const titleEn = p.title_en?.toLowerCase() || "";
+        const titleKo = p.title_ko?.toLowerCase() || "";
+        const sumEn = p.description_en?.toLowerCase() || "";
+        const sumKo = p.description_ko?.toLowerCase() || "";
+        const catStr = p.category?.toLowerCase() || "";
+        const tagsStr = (p.tags || []).join(" ").toLowerCase();
+        // Deep fields
+        const longDescEn = p.long_description_en?.toLowerCase() || "";
+        const longDescKo = p.long_description_ko?.toLowerCase() || "";
+        const stratEn = p.strategy_en?.toLowerCase() || "";
+        const stratKo = p.strategy_ko?.toLowerCase() || "";
+        const clientStr = p.client?.toLowerCase() || "";
+        const roleStr = p.role?.toLowerCase() || "";
+
+        return (
+          titleEn.includes(q) ||
+          titleKo.includes(q) ||
+          sumEn.includes(q) ||
+          sumKo.includes(q) ||
+          catStr.includes(q) ||
+          tagsStr.includes(q) ||
+          longDescEn.includes(q) ||
+          longDescKo.includes(q) ||
+          stratEn.includes(q) ||
+          stratKo.includes(q) ||
+          clientStr.includes(q) ||
+          roleStr.includes(q)
+        );
+      });
+    }
+
     return [...list].sort((a, b) => {
       const catDiff = CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category);
       if (catDiff !== 0) return catDiff;
       return (a.order ?? 0) - (b.order ?? 0);
     });
-  }, [projects, active]);
+  }, [projects, active, searchQuery]);
 
 
   return (
@@ -97,7 +142,7 @@ export default function Portfolio() {
             </motion.p>
             <AnimatedHeading
               as="h1"
-              text={t({ en: "Data-Driven Impact, Real Results", ko: "데이터와 현장 분석을 기반으로 도출한 실질적 성과" })}
+              text={t({ en: "Projects I worked on and gained experiences.", ko: "조직에서 다듬어진 실전 경험" })}
               className="font-['Space_Grotesk'] text-4xl sm:text-5xl md:text-7xl mb-6 leading-tight"
             />
             <motion.p variants={fadeIn} className="font-light text-lg max-w-3xl leading-relaxed">
@@ -117,7 +162,7 @@ export default function Portfolio() {
             initial="hidden"
             animate="visible"
             variants={fadeIn}
-            className="mb-10 md:mb-12"
+            className="mb-6 md:mb-8"
           >
             <CategoryFilter
               categories={categories}
@@ -129,14 +174,60 @@ export default function Portfolio() {
             />
           </motion.div>
 
+          {/* Search bar */}
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeIn}
+            className="mb-10 md:mb-12"
+          >
+            <div className="relative flex items-center">
+              <input
+                id="portfolio-search"
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t({
+                  en: "Search projects by name, category, client, or keyword…",
+                  ko: "프로젝트명, 카테고리, 클라이언트 또는 키워드로 검색…",
+                })}
+                className="w-full bg-transparent border-b border-[#2c2c2c]/20 py-3 pr-10 text-base md:text-lg text-[#2c2c2c] placeholder-[#777] focus:outline-none focus:border-[#2c2c2c]/60 transition-colors"
+              />
+              <Search
+                size={18}
+                className="absolute right-0 text-[#777] pointer-events-none"
+              />
+            </div>
+          </motion.div>
+
           {isLoading ? (
             <div className="py-32 flex justify-center">
               <div className="w-8 h-8 border-4 border-[#2c2c2c]/20 border-t-[#2c2c2c] rounded-full animate-spin" />
             </div>
           ) : visible.length === 0 ? (
             <p className="py-20 text-center text-[#777] font-light">
-              {t({ en: "No projects in this category yet.", ko: "이 카테고리에 프로젝트가 없습니다." })}
+              {t({ en: "No projects found.", ko: "프로젝트를 찾을 수 없습니다." })}
             </p>
+          ) : searchQuery.trim() !== "" ? (
+            // When searching, show flat grid regardless of category
+            <motion.div
+              key="search-results"
+              className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8"
+              initial="hidden"
+              animate="visible"
+              variants={staggerContainer}
+            >
+              <AnimatePresence mode="popLayout">
+                {visible.map((item) => (
+                  <ProjectCard
+                    key={item.id}
+                    project={item}
+                    showPlay={false}
+                    activeFilter={active}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
           ) : active === "all" ? (
             <div className="space-y-16 md:space-y-24">
               {CATEGORY_DEFS.map((cat, idx) => {
@@ -167,7 +258,7 @@ export default function Portfolio() {
                       </button>
                     </div>
                     <motion.div
-                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+                      className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8"
                       variants={staggerContainer}
                     >
                       {items.map((item) => (
@@ -186,7 +277,7 @@ export default function Portfolio() {
           ) : (
             <motion.div
               key={active}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+              className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8"
               initial="hidden"
               animate="visible"
               variants={staggerContainer}

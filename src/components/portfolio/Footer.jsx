@@ -9,8 +9,8 @@ export default function Footer() {
   return (
     <footer className="py-16 px-4 sm:px-6 md:px-12 border-t border-gray-200 bg-[#f8f7f4]">
       <div className="max-w-screen-2xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div>
+        <div className="grid grid-cols-3 md:grid-cols-4 gap-10">
+          <div className="col-span-3 md:col-span-1">
             <h3 className="font-['Space_Grotesk'] text-xl mb-6 text-[#2c2c2c]">NURSULTAN ELDIIAR</h3>
             <p className="font-light text-sm text-[#555] mb-6 max-w-xs">
               {t({

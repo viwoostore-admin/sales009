@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   BarChart3,
   Code2,
@@ -19,6 +20,7 @@ const categories = [
   {
     icon: BarChart3,
     title: { en: "B2B Sales & Negotiation", ko: "B2B 세일즈 & 협상" },
+    link: "/portfolio?category=sales",
     tools: [
       { en: "B2B Client Acquisition", ko: "B2B 고객 확보" },
       { en: "Contract Negotiation", ko: "계약 협상" },
@@ -30,6 +32,7 @@ const categories = [
   {
     icon: KanbanSquare,
     title: { en: "Business Development", ko: "사업 개발" },
+    link: "/portfolio?category=sales",
     tools: [
       { en: "Market Analysis", ko: "시장 분석" },
       { en: "Business Strategy", ko: "비즈니스 전략" },
@@ -41,6 +44,7 @@ const categories = [
   {
     icon: Megaphone,
     title: { en: "Global Market Entry", ko: "글로벌 시장 진출" },
+    link: "/portfolio?category=market-entry",
     tools: [
       { en: "Skills proven by opening 10 markets at Banseok ", ko: "Banseok에서 10개 시장을 개척한 실무 역량." },
       { en: "Cold Outreach & Lead Generation", ko: "콜드 아웃리치 및 리드 생성" },
@@ -53,6 +57,7 @@ const categories = [
   {
     icon: Code2,
     title: { en: "Web Dev", ko: "웹 개발" },
+    link: "/portfolio?category=content",
     tools: [
       { en: "Landing pages", ko: "랜딩 페이지" },
       { en: "Campaign sites", ko: "캠페인 사이트" },
@@ -67,26 +72,31 @@ const categories = [
   {
     icon: BarChart3,
     title: { en: "Analytics & Data", ko: "분석 & 데이터" },
+    link: "/portfolio?category=marketing",
     tools: ["Google Analytics 4", "Looker Studio", "Mixpanel", "Hotjar"],
   },
   {
     icon: KanbanSquare,
     title: { en: "Project Management", ko: "프로젝트 관리" },
+    link: "/portfolio",
     tools: ["Notion", "Asana", "Jira", "Trello", "Monday.com"],
   },
   {
     icon: Megaphone,
     title: { en: "Marketing & Ads", ko: "마케팅 & 광고" },
+    link: "/portfolio?category=marketing",
     tools: ["Meta Ads", "Google Ads", "Mailchimp", "Naver Ads", "SNS Marketing", "SNS Targeting"],
   },
   {
     icon: Palette,
     title: { en: "Design & Content", ko: "디자인 & 콘텐츠" },
+    link: "/portfolio?category=content",
     tools: ["Figma", "Canva", "Adobe Premiere", "Photoshop"],
   },
   {
     icon: MessagesSquare,
     title: { en: "Collaboration", ko: "협업" },
+    link: "/portfolio",
     tools: ["Korean Exhibition", "Overseas Exhibition", "Slack", "MS Teams", "Zoom"],
   },
 ];
@@ -136,26 +146,31 @@ export default function TechToolsHome() {
               <motion.div
                 key={i}
                 variants={fadeIn}
-                className="bg-white border border-[#2c2c2c]/10 rounded-lg p-6 md:p-7 hover:shadow-lg hover:border-[#2c2c2c]/30 transition-all"
+                className="group relative"
               >
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-full border border-[#2c2c2c] flex items-center justify-center">
-                    <Icon size={18} />
+                <Link
+                  to={cat.link || "/portfolio"}
+                  className="block h-full bg-white border border-[#2c2c2c]/10 rounded-lg p-6 md:p-7 hover:shadow-lg hover:border-[#2c2c2c]/30 hover:-translate-y-1 transition-all cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-10 h-10 rounded-full border border-[#2c2c2c] flex items-center justify-center group-hover:bg-[#2c2c2c] group-hover:text-white transition-colors duration-300">
+                      <Icon size={18} />
+                    </div>
+                    <h3 className="font-['Space_Grotesk'] text-xl text-[#2c2c2c] group-hover:underline decoration-[#2c2c2c]/35 transition-all">
+                      {t(cat.title)}
+                    </h3>
                   </div>
-                  <h3 className="font-['Space_Grotesk'] text-xl text-[#2c2c2c]">
-                    {t(cat.title)}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {cat.tools.map((tool, j) => (
-                    <span
-                      key={j}
-                      className="text-xs px-3 py-1.5 bg-[#f0ece4] text-[#2c2c2c] rounded-full border border-[#2c2c2c]/10"
-                    >
-                      {typeof tool === "string" ? tool : t(tool)}
-                    </span>
-                  ))}
-                </div>
+                  <div className="flex flex-wrap gap-2">
+                    {cat.tools.map((tool, j) => (
+                      <span
+                        key={j}
+                        className="text-xs px-3 py-1.5 bg-[#f0ece4] text-[#2c2c2c] rounded-full border border-[#2c2c2c]/10 group-hover:bg-[#2c2c2c]/5 transition-colors duration-300"
+                      >
+                        {typeof tool === "string" ? tool : t(tool)}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
               </motion.div>
             );
           })}

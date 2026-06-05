@@ -136,7 +136,7 @@ export default function ImpactHighlights() {
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#444]"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-[#444]"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
@@ -148,16 +148,16 @@ export default function ImpactHighlights() {
               <motion.div
                 key={i}
                 variants={fadeIn}
-                className="bg-[#2c2c2c] p-8 md:p-10 hover:bg-[#363636] transition-colors"
+                className="bg-[#2c2c2c] p-4 sm:p-8 md:p-10 hover:bg-[#363636] transition-colors"
               >
-                <Icon size={24} className="text-[#aaa] mb-6" />
-                <p className="font-['Space_Grotesk'] text-5xl md:text-6xl mb-3 text-[#f8f7f4]">
+                <Icon size={20} className="text-[#aaa] mb-4 sm:mb-6" />
+                <p className="font-['Space_Grotesk'] text-3xl sm:text-5xl md:text-6xl mb-2 text-[#f8f7f4]">
                   <CountUp value={h.value} />
                 </p>
-                <p className="text-sm uppercase tracking-wider text-[#f8f7f4] mb-3">
+                <p className="text-[10px] sm:text-sm uppercase tracking-wider text-[#f8f7f4] mb-2">
                   {t(h.label)}
                 </p>
-                <p className="font-light text-sm text-[#bbb] leading-relaxed">
+                <p className="font-light text-[11px] sm:text-sm text-[#bbb] leading-relaxed line-clamp-4">
                   {t(h.desc)}
                 </p>
               </motion.div>

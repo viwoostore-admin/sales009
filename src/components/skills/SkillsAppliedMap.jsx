@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { useLanguage } from "@/lib/LanguageContext";
 import { ArrowUpRight } from "lucide-react";
+import { projectsData } from "@/data/projectsData";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -115,8 +116,31 @@ export default function SkillsAppliedMap() {
 
   const { data: projects = [] } = useQuery({
     queryKey: ["projects"],
-    queryFn: () => base44.entities.Project.list("order"),
-    initialData: [],
+    queryFn: async () => {
+      try {
+        const dbProjects = await Promise.race([
+          base44.entities.Project.list("order"),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1200))
+        ]);
+        const merged = [...projectsData];
+        if (dbProjects && Array.isArray(dbProjects)) {
+          dbProjects.forEach((p) => {
+            if (!merged.some((mp) => mp.id === p.id)) {
+              merged.push(p);
+            }
+          });
+        }
+        return merged;
+      } catch (e) {
+        console.warn("Base44 query failed, falling back to local projectsData:", e);
+        return projectsData;
+      }
+    },
+    initialData: projectsData,
+    staleTime: 1000 * 60 * 30, // 30 mins
+    gcTime: 1000 * 60 * 60,    // 1 hr
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 
   // Build a lookup from English title → project object

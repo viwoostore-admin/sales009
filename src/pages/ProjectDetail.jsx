@@ -239,7 +239,7 @@ export default function ProjectDetail() {
               <h2 className="font-['Space_Grotesk'] text-3xl sm:text-4xl font-normal tracking-normal text-[#2c2c2c]">
                 {t({ en: "Strategy & Execution", ko: "전략 및 실행" })}
               </h2>
-              <p className="text-sm text-[#777] mt-2 max-w-xs leading-relaxed font-light">
+              <p className="text-sm text-[#777] dark:text-white mt-2 max-w-xs leading-relaxed font-light">
                 {t({
                   en: "An overview of implementation methodology, core challenges, and competitive analysis.",
                   ko: "실행 방식, 주요 도전 과제 및 경쟁사 분석에 대한 요약입니다.",
@@ -286,7 +286,7 @@ export default function ProjectDetail() {
                 <ArrowLeft size={14} className="rotate-180" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
               {relatedProjects.map((item) => (
                 <ProjectCard key={item.id} project={item} activeFilter={project.category} />
               ))}
